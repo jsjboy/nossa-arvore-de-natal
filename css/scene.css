@@ -1,0 +1,821 @@
+/* Camadas de fundo fixas (iOS-safe em vez de background-attachment: fixed) */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  background: url("../assets/art/bg-winter-day.jpg") center bottom / cover no-repeat;
+  transform: scale(1.01);
+  will-change: opacity, filter;
+}
+
+.night-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-night-overlay);
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 18%, rgba(92, 110, 168, 0.34), transparent 68%),
+    linear-gradient(180deg, rgba(20, 26, 58, 0.96) 0%, rgba(31, 41, 82, 0.9) 52%, rgba(56, 70, 112, 0.78) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.35s var(--ease-storybook);
+}
+
+body[data-phase="intro"] .night-overlay {
+  opacity: 1;
+}
+
+body[data-phase="finale"] .night-overlay {
+  opacity: 0.88;
+}
+
+/* Textura sutil de aquarela noturna */
+.night-clouds {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-night-overlay);
+  background:
+    radial-gradient(ellipse 65% 24% at 18% 26%, rgba(162, 178, 224, 0.14), transparent 70%),
+    radial-gradient(ellipse 70% 28% at 84% 20%, rgba(145, 164, 212, 0.12), transparent 72%),
+    radial-gradient(ellipse 80% 22% at 50% 78%, rgba(190, 204, 236, 0.1), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease-storybook);
+}
+
+body[data-phase="intro"] .night-clouds,
+body[data-phase="finale"] .night-clouds {
+  opacity: 1;
+}
+
+/* Canvas de neve e faíscas */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-snow);
+  pointer-events: none;
+}
+
+/* Controles discretos no topo */
+.top-controls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-chrome);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right))
+    8px
+    max(14px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.icon-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: rgba(252, 250, 245, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 20px rgba(23, 29, 61, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s var(--ease-pop), background-color 0.35s ease, color 0.35s ease, opacity 0.35s ease;
+}
+
+body[data-phase="intro"] .icon-btn,
+body[data-phase="finale"] .icon-btn {
+  color: rgba(248, 245, 238, 0.92);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.icon-btn:hover {
+  transform: scale(1.06);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.icon-btn .icon-muted {
+  display: none;
+}
+
+.icon-btn[aria-pressed="false"] .icon-unmuted {
+  display: none;
+}
+
+.icon-btn[aria-pressed="false"] .icon-muted {
+  display: block;
+}
+
+.icon-btn--ghost {
+  width: auto;
+  padding: 0 14px;
+  gap: 6px;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+.top-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-phase="intro"] .reset-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Container principal */
+.app-shell {
+  position: relative;
+  z-index: var(--z-scene);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding:
+    calc(max(16px, env(safe-area-inset-top)) + 44px)
+    max(12px, env(safe-area-inset-right))
+    max(22px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+}
+
+/* Cabeçalho romântico quando a árvore está acesa */
+.scene-header {
+  text-align: center;
+  margin-bottom: 4px;
+  max-width: 520px;
+  transition: opacity 0.8s var(--ease-storybook), transform 0.8s var(--ease-storybook);
+}
+
+body[data-phase="intro"] .scene-header {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  position: absolute;
+}
+
+.couple-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 4.4vw, 2.2rem);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.72);
+}
+
+.surprises-subtitle {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.98rem, 3vw, 1.16rem);
+  color: var(--ink-soft);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.78);
+}
+
+.finale-reopen-btn {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ivory-soft);
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+  box-shadow: 0 8px 22px rgba(126, 31, 33, 0.32);
+  transition: transform 0.25s var(--ease-pop), box-shadow 0.25s ease;
+}
+
+.finale-reopen-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(126, 31, 33, 0.4);
+}
+
+/* Textos da abertura no céu noturno */
+.intro-copy {
+  text-align: center;
+  max-width: 360px;
+  margin-top: 6px;
+  color: var(--ivory-soft);
+  transition: opacity 0.75s var(--ease-storybook), transform 0.75s var(--ease-storybook);
+  z-index: 5;
+}
+
+body:not([data-phase="intro"]) .intro-copy {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  display: none;
+}
+
+.intro-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.18rem, 4.2vw, 1.48rem);
+  line-height: 1.38;
+  color: rgba(252, 250, 245, 0.95);
+  text-shadow: 0 2px 18px rgba(10, 14, 34, 0.65);
+  text-wrap: balance;
+}
+
+.intro-hint {
+  margin: 10px 0 16px;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 220, 141, 0.92);
+  animation: floatHint 3.2s ease-in-out infinite;
+  text-wrap: balance;
+}
+
+.intro-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--sky-night-top);
+  background: linear-gradient(135deg, #fce8ab 0%, #e4b64f 100%);
+  box-shadow: 0 10px 32px rgba(235, 187, 82, 0.45);
+  transition: transform 0.25s var(--ease-pop), box-shadow 0.25s ease;
+}
+
+.intro-cta:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 36px rgba(235, 187, 82, 0.6);
+}
+
+.intro-cta:active {
+  transform: scale(0.96);
+}
+
+/* Palco proporcional da árvore */
+.scene-stage-wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.tree-stage {
+  position: relative;
+  /* Mobile-first: cabe com elegância no iPhone */
+  width: min(92vw, 410px);
+  aspect-ratio: var(--tree-aspect);
+  margin: 0 auto;
+  flex-shrink: 0;
+  transition: transform 1.2s var(--ease-storybook), opacity 1.1s var(--ease-storybook);
+}
+
+body[data-phase="intro"] .tree-stage {
+  transform: scale(0.94);
+}
+
+/* Desktop: escala generosa mantendo a proporção exata */
+@media (min-width: 900px) {
+  .tree-stage {
+    width: auto;
+    height: clamp(540px, 75dvh, 790px);
+    aspect-ratio: var(--tree-aspect);
+  }
+}
+
+/* Sombra macia na neve sob a árvore e os presentes */
+.tree-ground-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5%;
+  width: 88%;
+  height: 7%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(110, 126, 158, 0.32) 0%, rgba(110, 126, 158, 0.1) 52%, transparent 76%);
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+body[data-phase="intro"] .tree-ground-shadow {
+  opacity: 0.72;
+  background: radial-gradient(ellipse at center, rgba(10, 14, 34, 0.42) 0%, rgba(16, 24, 52, 0.16) 54%, transparent 76%);
+}
+
+/* Imagem em aquarela da árvore */
+.tree-art {
+  position: absolute;
+  left: 0;
+  bottom: 2%;
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  transition: filter 1.3s var(--ease-storybook), opacity 1.2s ease;
+  filter: drop-shadow(0 12px 24px rgba(42, 58, 52, 0.12));
+}
+
+body[data-phase="intro"] .tree-art {
+  filter: brightness(0.42) saturate(0.7) hue-rotate(8deg) drop-shadow(0 12px 28px rgba(8, 12, 32, 0.55));
+  opacity: 0.9;
+}
+
+/* Camada SVG de guirlandas de contas vermelhas e fios das luzes */
+.tree-garlands-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-storybook) 0.25s;
+}
+
+body:not([data-phase="intro"]) .tree-garlands-svg {
+  opacity: 1;
+}
+
+/* Camada das luzinhas douradas (pisca-pisca bokeh) */
+.fairy-lights-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.3s var(--ease-storybook) 0.2s;
+}
+
+body:not([data-phase="intro"]) .fairy-lights-layer {
+  opacity: 1;
+}
+
+.fairy-light {
+  position: absolute;
+  width: var(--size, 9px);
+  height: var(--size, 9px);
+  margin-left: calc(var(--size, 9px) / -2);
+  margin-top: calc(var(--size, 9px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffef0 0%, #fce391 38%, rgba(242, 190, 74, 0.42) 66%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 224, 130, 0.85), 0 0 22px rgba(235, 180, 62, 0.55);
+  animation: fairyTwinkle var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Estrela interativa no topo da árvore */
+.star-btn {
+  position: absolute;
+  left: 50%;
+  top: 2.8%;
+  width: 19%;
+  min-width: 56px;
+  min-height: 56px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: twinkleStar 3.4s ease-in-out infinite;
+  transition: transform 0.35s var(--ease-pop);
+}
+
+.star-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.star-btn:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.star-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.star-btn::after {
+  content: "";
+  position: absolute;
+  inset: -28%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 234, 166, 0.42) 0%, rgba(242, 194, 82, 0.14) 44%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Ponto de dica discreto na estrela após acender */
+.star-dot-hint {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--crimson);
+  border: 2px solid var(--ivory-soft);
+  box-shadow: 0 2px 8px rgba(158, 42, 43, 0.5);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+body[data-phase="intro"] .star-dot-hint,
+.star-btn.is-opened .star-dot-hint {
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* Camada das bolinhas interativas (quantidade dinâmica) */
+.baubles-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 1s var(--ease-storybook) 0.45s, transform 1s var(--ease-storybook) 0.45s;
+}
+
+body:not([data-phase="intro"]) .baubles-layer {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Ajuste automático de densidade quando há mais de 12 ou 22 memórias */
+.baubles-layer[data-density="rich"] .bauble-btn {
+  width: 40px;
+  height: 40px;
+}
+
+.baubles-layer[data-density="rich"] .bauble-sphere {
+  width: clamp(26px, 6.9vw, 34px);
+  height: clamp(26px, 6.9vw, 34px);
+}
+
+.baubles-layer[data-density="rich"] .bauble-cap {
+  width: 8px;
+  height: 5px;
+}
+
+.baubles-layer[data-density="dense"] .bauble-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.baubles-layer[data-density="dense"] .bauble-sphere {
+  width: clamp(22px, 5.6vw, 30px);
+  height: clamp(22px, 5.6vw, 30px);
+}
+
+.baubles-layer[data-density="dense"] .bauble-cap {
+  width: 7px;
+  height: 5px;
+}
+
+/* Hit area >= 44x44px para toque confortável no iOS */
+.bauble-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  transform-origin: 50% 8%;
+  animation: gentleSway var(--sway-dur, 4.6s) ease-in-out var(--sway-delay, 0s) infinite;
+  transition: z-index 0s;
+}
+
+.bauble-btn:hover,
+.bauble-btn:focus-visible {
+  z-index: 15;
+}
+
+.bauble-cap {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 9px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #a67c2e, #f2d586, #9d7226);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.bauble-cap::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1.5px solid #d5ab54;
+}
+
+.bauble-sphere {
+  position: relative;
+  width: clamp(30px, 8.2vw, 37px);
+  height: clamp(30px, 8.2vw, 37px);
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  box-shadow:
+    inset -5px -6px 10px rgba(0, 0, 0, 0.22),
+    inset 4px 5px 8px rgba(255, 255, 255, 0.45),
+    0 5px 12px rgba(22, 28, 42, 0.28);
+  transition: transform 0.3s var(--ease-pop), box-shadow 0.3s ease;
+}
+
+.bauble-btn:hover .bauble-sphere {
+  transform: scale(1.18);
+  box-shadow:
+    inset -5px -6px 10px rgba(0, 0, 0, 0.2),
+    inset 4px 5px 8px rgba(255, 255, 255, 0.5),
+    0 8px 20px rgba(246, 214, 120, 0.55);
+}
+
+.bauble-btn:not(.is-opened) .bauble-sphere {
+  animation: baublePulse 3.6s ease-in-out var(--sway-delay, 0s) infinite;
+}
+
+/* Reflexo brilhante de aquarela na bolinha */
+.bauble-sphere::after {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 19%;
+  width: 28%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.15) 75%, transparent 100%);
+  transform: rotate(-28deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Paleta aquarela das bolinhas fechadas */
+.bauble-btn[data-color="crimson"] .bauble-sphere {
+  background: radial-gradient(circle at 34% 30%, #d45d5e 0%, #a52d30 62%, #761d20 100%);
+}
+.bauble-btn[data-color="blush"] .bauble-sphere {
+  background: radial-gradient(circle at 34% 30%, #f6cfd1 0%, #dc969b 64%, #b36b72 100%);
+}
+.bauble-btn[data-color="blue"] .bauble-sphere {
+  background: radial-gradient(circle at 34% 30%, #b5c8de 0%, #6d89ab 66%, #496281 100%);
+}
+.bauble-btn[data-color="ivory"] .bauble-sphere {
+  background: radial-gradient(circle at 34% 30%, #fffdf8 0%, #e7dfd0 68%, #c7bcae 100%);
+}
+.bauble-btn[data-color="plum"] .bauble-sphere {
+  background: radial-gradient(circle at 34% 30%, #a981a9 0%, #734d72 64%, #4f314e 100%);
+}
+
+/* Padrões pintados */
+.bauble-btn[data-pattern="band"] .bauble-sphere::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 44%;
+  height: 16%;
+  background: rgba(255, 248, 232, 0.65);
+  box-shadow: 0 -2px 0 rgba(217, 167, 66, 0.55), 0 2px 0 rgba(217, 167, 66, 0.55);
+  z-index: 1;
+}
+
+.bauble-btn[data-pattern="stripes"] .bauble-sphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 22%,
+    rgba(255, 255, 255, 0.42) 22% 28%
+  );
+  z-index: 1;
+}
+
+.bauble-btn[data-pattern="dots"] .bauble-sphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 62%, rgba(255, 250, 240, 0.72) 2px, transparent 2.6px),
+    radial-gradient(circle at 64% 48%, rgba(255, 250, 240, 0.72) 2.2px, transparent 2.8px),
+    radial-gradient(circle at 54% 76%, rgba(255, 250, 240, 0.72) 1.8px, transparent 2.4px),
+    radial-gradient(circle at 76% 70%, rgba(255, 250, 240, 0.65) 1.6px, transparent 2.2px);
+  z-index: 1;
+}
+
+/* Estado aberto: foto do casal visível direto na bolinha */
+.bauble-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.45s ease, transform 0.45s var(--ease-pop);
+  z-index: 2;
+}
+
+.bauble-btn.is-opened .bauble-sphere {
+  border: 2.5px solid #a83335;
+  box-shadow:
+    0 0 0 1px rgba(246, 220, 141, 0.7),
+    0 5px 14px rgba(22, 28, 42, 0.28);
+}
+
+.bauble-btn.is-opened .bauble-sphere::before {
+  display: none;
+}
+
+.bauble-btn.is-opened .bauble-photo-img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 3 Presentes na base da árvore */
+.gifts-layer {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 82%;
+  height: 22%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s var(--ease-storybook) 0.6s, transform 1s var(--ease-storybook) 0.6s;
+}
+
+body:not([data-phase="intro"]) .gifts-layer {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gift-btn {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 56px;
+  transition: transform 0.3s var(--ease-pop), filter 0.3s ease;
+  transform-origin: center bottom;
+}
+
+.gift-btn[data-theme="pink-dots"] {
+  width: 29%;
+  margin-bottom: 1.5%;
+}
+.gift-btn[data-theme="blue-stripes"] {
+  width: 35%;
+  z-index: 2;
+}
+.gift-btn[data-theme="crimson-dots"] {
+  width: 28%;
+  margin-bottom: 2%;
+}
+
+.gift-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  filter: drop-shadow(0 12px 18px rgba(45, 42, 58, 0.24));
+}
+
+.gift-btn:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.gift-btn svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 14px rgba(40, 48, 72, 0.16));
+}
+
+.gift-btn .gift-lid-group {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  transition: transform 0.55s var(--ease-pop);
+}
+
+.gift-btn:hover .gift-lid-group {
+  transform: translateY(-5px) rotate(-3deg);
+}
+
+.gift-btn.is-opened .gift-lid-group {
+  transform: translateY(-8px) translateX(-4px) rotate(-11deg);
+}
+
+.gift-badge-open {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #fff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ivory-soft);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-pop);
+}
+
+.gift-btn.is-opened .gift-badge-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Rodapé sutil de instrução */
+.scene-footer-hint {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.8);
+  transition: opacity 0.6s ease;
+}
+
+body[data-phase="intro"] .scene-footer-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Ajustes para telas baixas (ex.: iPhone SE ou laptop menor) */
+@media (max-height: 700px) and (max-width: 899px) {
+  .tree-stage {
+    width: min(82vw, 330px);
+  }
+  .scene-footer-hint {
+    margin-top: 6px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .app-shell {
+    padding-top: calc(max(14px, env(safe-area-inset-top)) + 28px);
+  }
+  .scene-header {
+    margin-bottom: 18px;
+  }
+  .scene-stage-wrap {
+    padding-top: 22px;
+  }
+  .tree-stage {
+    height: clamp(490px, 68dvh, 720px);
+  }
+}

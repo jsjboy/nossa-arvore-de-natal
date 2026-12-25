@@ -1,0 +1,2 @@
+# Coloque aqui um arquivo .mp3 opcional (ex.: musica-nossa.mp3)
+# e aponte audio.customMp3Url em ./js/config.js para "./assets/audio/musica-nossa.mp3".

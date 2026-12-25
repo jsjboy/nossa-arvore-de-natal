@@ -1,0 +1,191 @@
+/* Animações suaves de livro ilustrado */
+
+@keyframes twinkleStar {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 18px rgba(246, 220, 141, 0.72)) drop-shadow(0 0 38px rgba(224, 179, 76, 0.36));
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.07);
+    filter: drop-shadow(0 0 28px rgba(255, 232, 160, 0.96)) drop-shadow(0 0 58px rgba(224, 179, 76, 0.62));
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-2.2deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(2.2deg);
+  }
+}
+
+@keyframes baublePulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(25, 32, 54, 0.25), 0 0 0 0 rgba(246, 220, 141, 0);
+  }
+  50% {
+    box-shadow: 0 6px 16px rgba(25, 32, 54, 0.28), 0 0 18px 2px rgba(246, 220, 141, 0.42);
+  }
+}
+
+@keyframes fairyTwinkle {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes floatHint {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+@keyframes raysRotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes starPulseModal {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 16px rgba(246, 214, 120, 0.6));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 28px rgba(246, 214, 120, 0.92));
+  }
+}
+
+@keyframes santaSlideIn {
+  0% {
+    transform: translate(78%, 48%) rotate(12deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translate(-2%, -2%) rotate(-1.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ornamentDrop {
+  0% {
+    transform: translateY(-48px) scale(0.88);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(6px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ornamentSwing {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes wordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes giftShake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  15% { transform: rotate(-4deg) translateY(-2px); }
+  30% { transform: rotate(4deg) translateY(-3px); }
+  45% { transform: rotate(-3.5deg) translateY(-2px); }
+  60% { transform: rotate(3.5deg) translateY(-4px); }
+  78% { transform: rotate(-1.5deg) translateY(-1px); }
+}
+
+@keyframes lidPop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(-64px) rotate(-14deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-88px) rotate(-20deg) scale(0.95);
+    opacity: 0.92;
+  }
+}
+
+@keyframes envelopeRise {
+  0% {
+    transform: translateY(55px) scale(0.82);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes voucherReveal {
+  0% {
+    transform: translateY(34px) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardIn {
+  0% {
+    transform: translateY(22px) scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+}

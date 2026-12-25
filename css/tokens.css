@@ -1,0 +1,62 @@
+:root {
+  /* Paleta vintage em aquarela */
+  --sky-night-top: #171d3d;
+  --sky-night-mid: #283463;
+  --sky-night-bottom: #55628f;
+
+  --ivory: #f8f5ee;
+  --ivory-soft: #fcfaf5;
+  --cream-glass: rgba(247, 244, 237, 0.86);
+  --cream-glass-strong: rgba(250, 247, 241, 0.94);
+
+  --ink: #272a2e;
+  --ink-soft: #4e5359;
+  --ink-muted: #7b7f86;
+
+  --crimson: #9e2a2b;
+  --crimson-deep: #7e1f21;
+  --crimson-soft: #b84a4c;
+  --rose-border: rgba(158, 42, 43, 0.28);
+  --rose-border-strong: rgba(158, 42, 43, 0.52);
+
+  --gold: #d9a742;
+  --gold-light: #f6dc8d;
+  --gold-deep: #b07c20;
+
+  --pine: #2e5339;
+  --pine-dark: #1d3a27;
+  --sage: #5d7e60;
+
+  --blush: #e5a9ac;
+  --dusty-blue: #7e98b6;
+  --plum: #6d476c;
+
+  /* Tipografia */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Dancing Script", "Caveat", cursive;
+  --font-hand: "Caveat", "Dancing Script", cursive;
+
+  /* Proporção exata da imagem tree-watercolor.png (672 / 1005) */
+  --tree-aspect: 0.6687;
+
+  /* Raios e sombras suaves */
+  --shadow-card: 0 22px 60px rgba(23, 29, 61, 0.22), 0 4px 16px rgba(23, 29, 61, 0.1);
+  --shadow-soft: 0 10px 30px rgba(31, 36, 52, 0.14);
+  --shadow-gold: 0 0 28px rgba(246, 214, 120, 0.72), 0 0 64px rgba(232, 184, 72, 0.42);
+
+  /* Z-index organizado */
+  --z-bg: 0;
+  --z-night-overlay: 1;
+  --z-snow: 2;
+  --z-scene: 10;
+  --z-chrome: 30;
+  --z-backdrop: 50;
+  --z-modal: 60;
+  --z-finale: 70;
+  --z-toast: 90;
+
+  /* Transições */
+  --ease-storybook: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
